@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NaijaScores - Live Football, Built for Naija Fans</title>
+<meta name="claude:search" content="A football livescore site for Nigerian fans with live match cards, fixtures, tables, scorers, tips and news across many leagues. It uses sample data, has a match centre and follow stars, and looks like a dark stadium-themed sports app.">
+<meta name="theme-color" content="#0B1020">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0B1020;--c:#151C33;--g:#00C853;--y:#FFD600;--w:#fff;--m:#9AA6C4;--r:#FF3D57;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--w);font:15px Barlow,system-ui,sans-serif;padding-bottom:84px}
+h1,h2,h3,b,.sc{font-family:'Barlow Condensed',Impact,sans-serif}h2{font-size:24px;margin:18px 0 8px}
+header,main{max-width:720px;margin:auto;padding:10px 12px}header b{font-size:28px}
+.row{display:flex;align-items:center;gap:8px}.sp{flex:1}.m{color:var(--m);font-size:13px}
+select,input,textarea{width:100%;padding:10px;margin:4px 0;background:var(--c);color:var(--w);border:1px solid #2b3559;border-radius:8px;font:inherit}
+button,.btn{background:var(--c);color:var(--w);border:0;border-radius:20px;padding:8px 13px;font:600 14px Barlow,sans-serif;cursor:pointer;text-decoration:none;display:inline-block}
+.on,.go{background:var(--g);color:#04130a}.yb{background:var(--y);color:#141000}
+.chips,.scroll{display:flex;gap:8px;overflow-x:auto;padding:4px 0}.chips>*{flex:none}
+.card{background:var(--c);border-radius:14px;padding:12px;margin:8px 0;cursor:pointer}
+.scroll .card{flex:0 0 270px}
+.hero{border-radius:16px;padding:28px 16px;background:radial-gradient(circle at 50% 120%,transparent 55px,#fff5 56px 58px,transparent 59px),repeating-linear-gradient(90deg,#08602f 0 44px,#0a7038 44px 88px)}
+.hero h1{font-size:40px;line-height:1;margin:0 0 60px;text-align:center}
+.cr{width:36px;height:36px;border-radius:50%;display:inline-grid;place-items:center;border:2px solid #fff5;font:800 12px 'Barlow Condensed',sans-serif;flex:none}
+.t{display:flex;align-items:center;gap:8px;margin:6px 0;font-weight:600}.sc{font-size:34px;font-weight:800;margin-left:auto}
+.star{background:none;padding:2px 6px;font-size:18px;color:var(--y)}
+.live{color:var(--g);font-weight:700}.live:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--r);margin-right:5px;animation:p 1s infinite}
+@keyframes p{50%{opacity:.2}}.flash{animation:f .6s 5}@keyframes f{50%{background:var(--g)}}
+#pop{position:fixed;top:30%;left:10%;right:10%;background:var(--g);color:#04130a;border-radius:18px;padding:20px;text-align:center;font:800 28px 'Barlow Condensed',sans-serif;z-index:30}
+#toast{position:fixed;bottom:150px;left:50%;transform:translateX(-50%);background:#fff;color:#000;padding:8px 16px;border-radius:20px;z-index:30;white-space:nowrap}
+[hidden]{display:none!important}
+.ad{display:block;text-align:center;border:1px dashed var(--y);color:var(--y);border-radius:10px;padding:10px;margin:8px 0;text-decoration:none}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}td,th{padding:7px 4px;text-align:center;white-space:nowrap}td:nth-child(2),th:nth-child(2){text-align:left}
+tr.top td:first-child{background:var(--g);color:#000}tr.rel td:first-child{background:var(--r)}
+.d{display:inline-block;width:8px;height:8px;border-radius:50%;margin:1px;background:var(--m)}.dW{background:var(--g)}.dL{background:var(--r)}
+.bar{height:8px;background:var(--r);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--g)}
+.pitch{background:#0a7038;border:2px solid #fff6;border-radius:10px;padding:8px}.line{display:flex;justify-content:space-around;margin:9px 0}
+.img{height:130px;border-radius:10px;font-size:64px;display:grid;place-items:center;background:repeating-linear-gradient(90deg,#08602f 0 40px,#0a7038 40px 80px)}
+nav{position:fixed;bottom:0;left:0;right:0;background:#070b17;display:flex;justify-content:space-around;padding:6px 2px calc(6px + env(safe-area-inset-bottom,0px));z-index:20}
+nav a{color:var(--m);text-decoration:none;text-align:center;font-size:11px}nav a span{display:block;font-size:19px}nav a.cur{color:var(--g)}
+#fab{position:fixed;right:14px;bottom:calc(96px + env(safe-area-inset-bottom,0px));background:var(--g);width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:26px;text-decoration:none;z-index:19}
+</style></head><body>
+<header>
+<a class="ad" id="ad" target="_blank" rel="noopener"></a>
+<div class="row"><b>⚽ NaijaScores</b><span class="sp"></span><span class="m" id="clock"></span></div>
+<select id="lg" aria-label="League"></select>
+<input id="q" placeholder="Search team or league" aria-label="Search">
+<div class="m"><span id="upd"></span>. <span id="src">Demo data, not real scores.</span></div>
+</header>
+<main id="app"></main>
+<a id="fab" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+<nav id="nav"></nav><div id="pop" hidden></div><div id="toast" hidden></div>
+<script>
+// Paste your GitHub username and repository name. Leave "" for demo mode.
+const DATA_URL="https://raw.githubusercontent.com/hecolister-gif/Football-livescore/data/data.json"; // "https://raw.githubusercontent.com/USERNAME/naijascores/data/data.json"
+const EN="🏴󠁧󠁢󠁥󠁮󠁧󠁿";
+const PL="Arsenal,Man City,Liverpool,Chelsea,Man Utd,Tottenham,Aston Villa,Newcastle,Brighton,Everton",
+ES="Real Madrid,Barcelona,Atletico Madrid,Villarreal,Real Betis,Athletic Club,Real Sociedad,Sevilla,Valencia,Celta Vigo",
+IT="Inter,AC Milan,Juventus,Napoli,Roma,Atalanta,Lazio,Fiorentina,Como,Bologna",
+DE="Bayern,Dortmund,Leverkusen,RB Leipzig,Stuttgart,Frankfurt,Freiburg,Mainz,Hoffenheim,Union Berlin",
+FR="PSG,Marseille,Monaco,Lyon,Lille,Nice,Lens,Rennes,Strasbourg,Toulouse",
+NG="Enyimba,Remo Stars,Rivers United,Shooting Stars,Kano Pillars,Rangers,Plateau United,Kwara United,Bendel Insurance,Abia Warriors",
+AF="Al Ahly,Mamelodi Sundowns,Esperance,Wydad,Pyramids,Zamalek,RS Berkane,Simba,TP Mazembe,Rivers United",
+NT="Nigeria,Morocco,Senegal,Egypt,Ghana,Ivory Coast,Algeria,Cameroon,South Africa,Mali";
+const L=[["Premier League",EN,PL],["Championship",EN,"West Ham,Burnley,Wolves,Southampton,Leicester,Norwich,Middlesbrough,Sheffield Utd,Watford,Stoke"],["FA Cup",EN,PL,1],["Carabao Cup",EN,PL,1],["La Liga","🇪🇸",ES],["Copa del Rey","🇪🇸",ES,1],["Serie A","🇮🇹",IT],["Coppa Italia","🇮🇹",IT,1],["Bundesliga","🇩🇪",DE],["DFB Pokal","🇩🇪",DE,1],["Ligue 1","🇫🇷",FR],["Coupe de France","🇫🇷",FR,1],
+["Champions League","🇪🇺","Real Madrid,Arsenal,Bayern,PSG,Inter,Barcelona,Man City,Liverpool,Atletico Madrid,Dortmund"],["Europa League","🇪🇺","Roma,Aston Villa,Porto,Lyon,Real Betis,Celtic,Trabzonspor,Fenerbahce,Freiburg,Bologna"],["Conference League","🇪🇺","Crystal Palace,Fiorentina,Strasbourg,Mainz,Rayo,AZ,Shakhtar,Legia,AEK Athens,Lech Poznan"],["Euro Qualifiers","🇪🇺","France,Spain,England,Portugal,Germany,Netherlands,Italy,Belgium,Croatia,Norway"],
+["NPFL","🇳🇬",NG],["NNL","🇳🇬","Sporting Lagos,Gombe United,Doma United,Akwa Starlets,Kada Warriors,Yobe Desert Stars,Crown FC,Mighty Jets,Lobi Stars,Sunshine Stars"],["Federation Cup","🇳🇬",NG,1],["CAF Champions League","🌍",AF],["CAF Confederation Cup","🌍",AF],["AFCON","🌍",NT],["World Cup Qualifiers","🌐",NT],["MLS","🇺🇸","Inter Miami,LA Galaxy,LAFC,Seattle,Atlanta Utd,NYCFC,Columbus,Cincinnati,Orlando,Philadelphia"],["Saudi Pro League","🇸🇦","Al Nassr,Al Hilal,Al Ittihad,Al Ahli,Al Qadsiah,Al Shabab,Al Ettifaq,Al Taawoun,Al Fateh,NEOM"],["Brazilian Serie A","🇧🇷","Flamengo,Palmeiras,Botafogo,Fluminense,Sao Paulo,Corinthians,Cruzeiro,Santos,Gremio,Bahia"]];
+const STARS={"Premier League":"Haaland:Man City,Saka:Arsenal,Isak:Liverpool,Palmer:Chelsea,Watkins:Aston Villa","La Liga":"Mbappé:Real Madrid,Yamal:Barcelona,J. Álvarez:Atletico Madrid","Serie A":"L. Martínez:Inter","Bundesliga":"Kane:Bayern","Ligue 1":"Dembélé:PSG","Champions League":"Mbappé:Real Madrid,Haaland:Man City,Kane:Bayern,Saka:Arsenal","Europa League":"Salah:Trabzonspor","Saudi Pro League":"Ronaldo:Al Nassr","World Cup Qualifiers":"Osimhen:Nigeria","AFCON":"Osimhen:Nigeria,Salah:Egypt"};
+const $=s=>document.querySelector(s),E=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),R=n=>Math.random()*n|0;
+const wat=d=>new Date(d||Date.now()).toLocaleDateString("en-CA",{timeZone:"Africa/Lagos"});
+const day=n=>wat(Date.now()+n*864e5),wd=new Date(day(0)+"T12:00Z").getUTCDay(),WK=wd==0?0:6-wd;
+let S;try{S=JSON.parse(localStorage.ns1)}catch(e){}
+S=S||{follow:[],wa:"2347031809207",ad:"Advertise Here - 0703 180 9207",pw:"1234",news:[],tips:[]};
+const save=()=>{try{localStorage.ns1=JSON.stringify(S)}catch(e){}};
+const sn=(t)=>{const s=Object.values(STARS).join().split(",").filter(x=>x.split(":")[1]==t);return s.length?s[R(s.length)].split(":")[0]:"No. "+[7,9,10,11][R(4)]};
+function goal(m,side,who,min){m.s[side]++;m.ev.push([min,"⚽",side,who||sn(side?m.a:m.h)])}
+if(S.day!=day(0)){S.day=day(0);const keep=(S.m||[]).filter(m=>m.own);S.m=[];
+L.forEach((l,i)=>{const t=l[2].split(",");for(let j=0;j<5;j++){
+const m={id:i*10+j,l:i,h:t[(j*2+i)%10],a:t[(j*2+1+i)%10],s:[0,0],ev:[],st:["LIVE","FT","NS","NS","NS"][j],d:day([0,0,0,1,WK][j]),k:["12:30","15:00","17:30","20:00"][(i+j)%4],min:j?90:5+(i*7)%80};
+if(j<2){for(let g=R(4);g>0;g--)goal(m,R(2),0,1+R(m.min));if(R(2))m.ev.push([1+R(m.min),"🟨",R(2),"Booking"]);if(m.min>60)m.ev.push([60,"🔁",R(2),"Substitution"])}S.m.push(m)}});S.m.push(...keep);save()}
+let lg="all",filt="All",tab="Today",upd=Date.now(),auth=false,failed=false,checked=0;
+const cr=n=>{let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))%360;const w=n.split(" ");return `<span class="cr" style="background:hsl(${h} 65% 34%)">${E((w[1]?w[0][0]+w[1][0]:n.slice(0,3)).toUpperCase())}</span>`};
+const badge=i=>L[i][1]+" "+L[i][0];
+const fol=t=>`<button class="star" data-f="${E(t)}" aria-label="Follow ${E(t)}">${S.follow.includes(t)?"★":"☆"}</button>`;
+const vis=()=>S.m.filter(m=>(lg=="all"||m.l==lg)&&(m.h+m.a+L[m.l][0]).toLowerCase().includes($("#q").value.toLowerCase()));
+function card(m){const sc=i=>`<span class="sc">${m.st=="NS"?"":m.s[i]}</span>`;
+return `<div class="card" data-id="${m.id}"><div class="row m"><span>${badge(m.l)}</span><span class="sp"></span>${m.st=="LIVE"?`<span class="live">LIVE ${m.min}'</span>`:m.st=="FT"?"Full time":m.k+" WAT"}</div>
+${[m.h,m.a].map((t,i)=>`<div class="t">${cr(t)}${E(t)}${fol(t)}${sc(i)}</div>`).join("")}
+<div class="m">${m.ev.filter(e=>e[1]=="⚽").sort((a,b)=>a[0]-b[0]).map(e=>E(e[3])+" "+e[0]+"'").join(", ")||"🏟️ "+E(m.h)+" home ground"}</div>
+<button data-share="${m.id}">Share to WhatsApp</button></div>`}
+const list=a=>a.length?a.map((m,i)=>card(m)+(i==1?`<div class="ad">Bet on this match - SportyBet (ad space). 18+, bet responsibly.</div>`:"")).join(""):empty();
+const nice=d=>new Date(d+"T12:00Z").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",timeZone:"UTC"}).replace(",","");
+function empty(){const v=vis();if(v.some(m=>m.d==day(0)))return `<p class="m">No matches for this filter.</p>`;
+const n=v.filter(m=>m.st=="NS"&&m.d>day(0)).sort((a,b)=>(a.d+a.k).localeCompare(b.d+b.k)).slice(0,5);
+return `<p><b>No match today</b></p>`+(n.length?`<h2>Upcoming</h2>`+n.map(m=>`<div class="card" data-id="${m.id}">${nice(m.d)} - ${E(m.h)} vs ${E(m.a)} ${m.k}<div class="m">${badge(m.l)}</div></div>`).join(""):`<p class="m">No upcoming fixture in our feed yet. It only reaches tomorrow.</p>`)}
+const stale=()=>DATA_URL&&(failed||Date.now()-upd>36e5);
+const noLive=()=>stale()?`<div class="card" style="flex:0 0 270px;border:2px dashed var(--y);cursor:default"><b style="color:var(--y)">SAMPLE, NOT A REAL MATCH</b><p>Sample FC 2 - 1 Demo United (67')</p><div class="m">Real scores are delayed. We are trying again.</div></div>`:"No live match right now";
+const wa=t=>`https://wa.me/${S.wa}?text=${encodeURIComponent(t)}`;
+const vip=()=>`<a class="btn yb" target="_blank" rel="noopener" href="${wa("I want VIP Tips")}">Join VIP - ₦5000/week</a>`;
+const news=()=>DATA_URL?S.news:[...S.news,["Match Report","Matchday wrap: late goals shake up the title race","🏟️"],["Transfer","January window preview: what clubs need","✍️"],["Injury","Fitness watch before the weekend fixtures","🩹"]];
+const newsCards=a=>a.map(n=>`<div class="card"><div class="img">${n[2]||"⚽"}</div><h3>${E(n[1])}</h3><span class="m">${E(n[0])}${S.news.includes(n)?"":" · sample story"}</span></div>`).join("");
+const pick=()=>`<h2>${lg=="all"?"Premier League":badge(lg)}</h2>${lg=="all"?'<p class="m">Choose a league at the top to see another.</p>':""}`;
+const V={
+home(){const v=vis();return `<div class="hero"><h1>Live Football Scores Today</h1></div><h2>Live now</h2><div class="scroll">${v.filter(m=>m.st=="LIVE").map(card).join("")||noLive()}</div><p>${vip()}</p><h2>Top matches today</h2>${v.some(m=>m.d==day(0))?list(v.filter(m=>m.d==day(0)&&m.st!="LIVE").slice(0,5)):empty()}<h2>Trending news</h2>${newsCards(news().slice(0,3))}`},
+live(){let v=vis();if(filt=="Live")v=v.filter(m=>m.st=="LIVE");if(filt=="Finished")v=v.filter(m=>m.st=="FT");if(filt=="My Teams")v=v.filter(m=>S.follow.includes(m.h)||S.follow.includes(m.a));
+const lv=v.filter(m=>m.st=="LIVE");return `<div class="chips">${["All","Live","Finished","My Teams","NPFL Only"].map(f=>`<button data-filter="${f}" class="${f==filt||f=="NPFL Only"&&lg!="all"&&L[lg][0]=="NPFL"?"on":""}">${f}</button>`).join("")}</div><h2>Live now</h2><div class="scroll">${lv.map(card).join("")||noLive()}</div><h2>${filt} matches</h2>${(t=>(t.length?list(t.slice(0,30)):empty())+(n=>n.length&&t.length?"<h2>Tomorrow</h2>"+list(n.slice(0,20)):"")(v.filter(m=>m.st!="LIVE"&&m.d>day(0))))(v.filter(m=>m.st!="LIVE"&&m.d<=day(0)))}`},
+fixtures(){const v=vis().filter(m=>tab=="Today"?m.d==day(0):tab=="Tomorrow"?m.d==day(1):m.d==day(WK)||m.d==day(WK+(wd?1:0)));
+return `<div class="chips">${["Today","Tomorrow","Weekend"].map(t=>`<button data-tab="${t}" class="${t==tab?"on":""}">${t}</button>`).join("")}</div>`+([...new Set(v.map(m=>m.k))].sort().map(k=>`<h2>${k} WAT</h2>`+list(v.filter(m=>m.k==k))).join("")||(tab=="Today"?empty():`<p class="m">No fixtures in our feed for this tab yet.</p>`))},
+tables(){const i=lg=="all"?0:+lg;if(L[i][3])return pick()+`<p>Knockout cup, so there is no league table. Results and fixtures:</p>`+list(S.m.filter(m=>m.l==i));
+const t=L[i][2].split(",").map((n,j)=>{const w=11-j,d=2+j%3,l=16-w-d,gf=32-j*2,ga=9+j*2;return{n,w,d,l,gf,ga,p:w*3+d}}).sort((a,b)=>b.p-a.p||b.gf-b.ga-a.gf+a.ga);
+return pick()+`<div class="wrap"><table><tr>${"Pos Team P W D L GF GA Pts Form".split(" ").map(h=>`<th>${h}</th>`).join("")}</tr>${t.map((r,j)=>`<tr class="${j<4?"top":j>6?"rel":""}"><td>${j+1}</td><td>${E(r.n)}</td><td>16</td><td>${r.w}</td><td>${r.d}</td><td>${r.l}</td><td>${r.gf}</td><td>${r.ga}</td><td><b>${r.p}</b></td><td>${[0,1,2,3,4].map(x=>`<i class="d d${"WWDLWLDWLL"[(j+x)%10]}"></i>`).join("")}</td></tr>`).join("")}</table></div>`},
+scorers(){const i=lg=="all"?0:+lg,t=L[i][2].split(","),p=(STARS[L[i][0]]||"").split(",").filter(Boolean).map(x=>x.split(":"));
+for(let j=0;p.length<10;j++)p.push(["Forward "+(j+1),t[j%10]]);
+return pick()+p.map(([n,c],j)=>`<div class="card row"><b>${["🥇","🥈","🥉"][j]||j+1}</b>${cr(n)}<span>${E(n)}<br><span class="m">${E(c)}</span></span><span class="sp"></span><span>${14-j} goals<br><span class="m">${(j*3)%7+1} assists</span></span></div>`).join("")},
+tips(){const auto=DATA_URL?[]:vis().filter(m=>m.st=="NS").slice(0,6).map((m,i)=>[m.h+" vs "+m.a,["Home Win","Over 2.5","Both teams score"][i%3],85-i*4,["Sample pick: home side has the edge.","Sample pick: both attacks look sharp.","Sample pick: both defences have been leaking."][i%3]]);
+return `<h2>Free tips</h2><p class="m">Predictions are never guaranteed. 18+ only.</p>`+[...S.tips,...auto].map(t=>`<div class="card"><h3>${E(t[0])}</h3><b class="live">${E(t[1])}</b><div class="bar"><i style="width:${+t[2]||0}%"></i></div><p class="m">${+t[2]||0}% confidence. ${E(t[3])}</p></div>`).join("")+`<h2>VIP tips</h2>${[1,2,3].map(n=>`<div class="card">🔒 VIP pick ${n}: locked</div>`).join("")}<a class="btn go" href="${wa("I want VIP Tips")}" target="_blank" rel="noopener">Join VIP on WhatsApp</a> ${vip()}`},
+news(){return "<h2>Football news</h2>"+newsCards(news())},
+match(id){const m=S.m.find(x=>x.id==id);if(!m)return V.home();const p=45+m.id%15;
+const bar=(n,a,b)=>`<div class="row"><b>${a}</b><span class="sp"></span>${n}<span class="sp"></span><b>${b}</b></div><div class="bar"><i style="width:${a/(a+b||1)*100}%"></i></div>`;
+return `<button data-back>Back</button>${card(m)}<h2>Lineups (4-3-3)</h2>${[m.h,m.a].map(t=>`<p>${E(t)}</p><div class="pitch">${[[1],[2,4,5,3],[6,8,10],[7,9,11]].map(r=>`<div class="line">${r.map(n=>`<span class="cr">${n}</span>`).join("")}</div>`).join("")}</div>`).join("")}
+<h2>Stats</h2>${m.st=="NS"?'<p class="m">Stats appear after kickoff.</p>':bar("Possession %",p,100-p)+bar("Shots",8+m.id%9,5+m.id%7)+bar("Corners",2+m.id%6,1+m.id%5)}
+<h2>Timeline</h2>${[...m.ev].sort((a,b)=>a[0]-b[0]).map(e=>`<p>${e[0]}' ${e[1]} ${E(e[3])} (${E(e[2]?m.a:m.h)})</p>`).join("")||'<p class="m">No events yet.</p>'}
+<h2>Last 5 meetings (sample)</h2>${["2-1","0-0","1-3","2-2","1-0"].map((s,i)=>`<p>${2026-i}: ${E(m.h)} ${s} ${E(m.a)}</p>`).join("")}`},
+scoreadmin(){if(!auth)return `<h2>Score admin</h2><input id="pw" type="password" placeholder="Password"><button class="go" data-do="login">Log in</button>`;
+const f=(h,ids,act,label)=>`<h2>${h}</h2>${ids.map(([i,p])=>`<input id="${i}" placeholder="${p}">`).join("")}<button class="go" data-do="${act}">${label}</button>`;
+return `<p class="m">Changes save on this device only. Visitors will not see them.</p><h2>Update score</h2><input id="who" placeholder="Scorer name (optional)">${vis().filter(m=>m.st!="FT").slice(0,15).map(m=>`<div class="card">${E(m.h)} ${m.s.join("-")} ${E(m.a)}<br><button class="go" data-g="${m.id},0">GOAL ${E(m.h)}</button> <button class="go" data-g="${m.id},1">GOAL ${E(m.a)}</button> <button data-ft="${m.id}">Full time</button></div>`).join("")}
+<h2>Add match</h2><select id="al">${L.map((l,i)=>`<option value="${i}">${l[0]}</option>`).join("")}</select><input id="ah" placeholder="Home team"><input id="aa" placeholder="Away team"><input id="ad2" type="date" value="${day(0)}"><input id="ak" type="time" value="17:30"><button class="go" data-do="match">Add match</button>`
++f("Add news",[["nc","Category"],["nt","Headline"]],"news","Add news")+f("Add tip",[["tm","Match"],["tp","Prediction"],["tc","Confidence %"],["tr","Reason"]],"tip","Add tip")+f("Settings",[["sa","Ad banner text"],["sw","WhatsApp number e.g. 234..."],["sp","New password"]],"set","Save settings")}};
+function draw(){const [r,id]=(location.hash.replace(/^#\/?/,"")||"home").split("-");const keep=r=="scoreadmin"&&[...document.querySelectorAll("#app input")].map(i=>[i.id,i.value]);
+$("#app").innerHTML=(V[r]||V.home)(id);if(keep)keep.forEach(([i,v])=>{const e=$("#"+i);if(e&&v)e.value=v});
+$("#ad").textContent=S.ad;$("#ad").href=wa("I want to advertise");$("#fab").href=wa("Hello NaijaScores");
+$("#nav").innerHTML="home:🏠 live:🔴 fixtures:📅 tables:📊 scorers:👟 tips:💡 news:📰".split(" ").map(x=>{const[k,i]=x.split(":");return `<a href="#${k}" class="${k==r?"cur":""}"><span>${i}</span>${k[0].toUpperCase()+k.slice(1)}</a>`}).join("")}
+let tt;function toast(t){const e=$("#toast");e.textContent=t;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,2200)}
+function alertGoal(m){const p=$("#pop");p.textContent=`GOAL! ${m.h} ${m.s[0]}-${m.s[1]} ${m.a}`;p.hidden=false;setTimeout(()=>p.hidden=true,3000);document.querySelectorAll(`[data-id="${m.id}"]`).forEach(c=>c.classList.add("flash"))}
+addEventListener("click",e=>{const b=e.target.closest("button,.card[data-id]");if(!b)return;const d=b.dataset,v=i=>$("#"+i).value.trim();
+if(d.f!=null){const i=S.follow.indexOf(d.f);i<0?S.follow.push(d.f):S.follow.splice(i,1);toast((i<0?"Following ":"Unfollowed ")+d.f)}
+else if(d.share){const m=S.m.find(x=>x.id==d.share);window.open("https://wa.me/?text="+encodeURIComponent(`${m.h} ${m.st=="NS"?"vs":m.s.join("-")} ${m.a} - Follow live on NaijaScores`),"_blank");return}
+else if(d.filter){if(d.filter=="NPFL Only"){lg=String(L.findIndex(l=>l[0]=="NPFL"));filt="All"}else{if(d.filter=="All")lg="all";filt=d.filter}$("#lg").value=lg}
+else if(d.tab)tab=d.tab;
+else if(d.back!=null){location.hash="live";return}
+else if(d.g){const[id,s]=d.g.split(",").map(Number),m=S.m.find(x=>x.id==id);if(m.st=="NS"){m.st="LIVE";m.min=1;m.d=day(0)}goal(m,s,v("who"),m.min);save();draw();alertGoal(m);return}
+else if(d.ft){S.m.find(x=>x.id==d.ft).st="FT"}
+else if(d.do){const a=d.do;if(a=="login"){auth=v("pw")==S.pw;if(!auth)return toast("Wrong password")}
+if(a=="match"){if(!v("ah")||!v("aa"))return toast("Enter both teams");S.m.push({id:Date.now(),own:1,l:+v("al"),h:v("ah"),a:v("aa"),s:[0,0],ev:[],st:"NS",d:v("ad2"),k:v("ak"),min:0})}
+if(a=="news"){if(!v("nt"))return toast("Enter a headline");S.news.unshift([v("nc")||"News",v("nt")])}
+if(a=="tip"){if(!v("tm"))return toast("Enter the match");S.tips.unshift([v("tm"),v("tp"),v("tc"),v("tr")])}
+if(a=="set"){if(v("sa"))S.ad=v("sa");const n=v("sw").replace(/\D/g,"");if(n)S.wa=n;if(v("sp"))S.pw=v("sp")}
+if(a!="login")toast("Saved")}
+else if(d.id){location.hash="match-"+d.id;scrollTo(0,0);return}
+else return;save();draw()});
+$("#lg").innerHTML=`<option value="all">All Leagues ▼</option>`+L.map((l,i)=>`<option value="${i}">${badge(i)}</option>`).join("");
+$("#lg").onchange=e=>{lg=e.target.value;draw()};$("#q").oninput=draw;onhashchange=draw;
+function clock(){$("#clock").textContent=new Date().toLocaleTimeString("en-GB",{timeZone:"Africa/Lagos"})+" WAT";const n=(Date.now()-upd)/6e4|0;const c=(Date.now()-checked)/6e4|0;$("#upd").textContent=DATA_URL?(checked?"Last checked: "+(c?c+" min ago":"Just now"):"Checking scores")+(upd?". Scores as of "+new Date(upd).toLocaleTimeString("en-GB",{timeZone:"Africa/Lagos",hour:"2-digit",minute:"2-digit"})+" WAT":""):"Last updated: "+(n?n+" min ago":"just now");if(DATA_URL)$("#src").textContent=n>60?"Scores may be out of date.":"Scores from API-Football, not minute by minute."}
+setInterval(clock,1000);
+if(!DATA_URL)setInterval(()=>{const lv=S.m.filter(m=>m.st=="LIVE");lv.forEach(m=>{if(++m.min>=90)m.st="FT"});
+const pool=lv.filter(m=>m.st=="LIVE"&&!m.own&&(lg=="all"||m.l==lg));let g;if(pool.length&&Math.random()<.5){g=pool[R(pool.length)];goal(g,R(2),0,g.min)}
+upd=Date.now();save();if(!location.hash.includes("scoreadmin"))draw();if(g)alertGoal(g)},6e4);
+const feed=f=>{S.m=[...f.matches,...S.m.filter(m=>m.own)];upd=f.updated;save()};
+async function pull(){try{const r=await fetch(DATA_URL+"?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw 0;const f=await r.json(),old=S.m;S.feed=f;feed(f);if(!location.hash.includes("scoreadmin"))draw();
+failed=false;checked=Date.now();if(!location.hash.includes("scoreadmin"))draw();const g=f.matches.find(m=>{const o=old.find(x=>x.id==m.id);return o&&m.s[0]+m.s[1]>o.s[0]+o.s[1]&&(S.follow.includes(m.h)||S.follow.includes(m.a))});if(g)alertGoal(g);clock()}catch(e){failed=true;if(!location.hash.includes("scoreadmin"))draw();toast("Could not get new scores")}}
+if(DATA_URL){V.tables=V.scorers=()=>'<p>Tables and scorers are not in the robot feed yet.</p>';
+const mp=V.match;V.match=id=>{const m=S.m.find(x=>x.id==id);return !m?V.home():m.own?mp(id):'<button data-back>Back</button>'+card(m)+'<p class="m">The robot feed has scores only, so no lineups or stats.</p>'};
+S.m=S.m.filter(m=>m.own);upd=0;if(S.feed)feed(S.feed);pull();setInterval(pull,6e4)}
+draw();clock();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script></body></html>
